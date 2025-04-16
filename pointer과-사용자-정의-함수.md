@@ -1,7 +1,7 @@
 # pointer
 ## 포인터를 이용한 값 변경
 ```c
-* #include <stdio.h>
+#include <stdio.h>
 void changeValue(int* p)
 {
 	*p = 100; // 포인터를 통해 값 변경
@@ -16,9 +16,10 @@ int main()
 	return 0;
 }
 ```
-## 문자열을 포인터로 처리
+## 룰렛 게임
+-사용자 정의 함수 4개(result_win, lose,bonus,retry)를 만든다. 당첨 또는 꽝이 나오면 룰렛 게임은 종료되고 보너스와 기회가 나오면 다시 돌릴수 있다. 
+또한 y가 "돌린다". n은 돌리지 "않는다" 를 의미한다.
 ```c
-* 
 #include <stdio.h>
 #include <stdlib.h>
 #include <time.h>
