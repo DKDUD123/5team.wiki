@@ -1,7 +1,7 @@
-'''pointer'''
--포인터를 이용한 값 변경
-'c
-#include <stdio.h>
+# pointer
+## 포인터를 이용한 값 변경
+```c
+* #include <stdio.h>
 void changeValue(int* p)
 {
 	*p = 100; // 포인터를 통해 값 변경
