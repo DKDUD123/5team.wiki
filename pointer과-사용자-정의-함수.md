@@ -1,5 +1,5 @@
 # pointer
-## 포인터를 이용한 값 변경
+## 1.포인터를 이용한 값 변경
 ```c
 #include <stdio.h>
 void changeValue(int* p)
@@ -25,7 +25,7 @@ int main()
 #include <time.h>
 
 
-// 룰렛 결과 함수들
+// 2,룰렛 결과 함수들
 void result_win() {
     printf(" 당첨입니다!\n");
     exit(0);
@@ -77,6 +77,53 @@ int main() {
         else {
             printf("잘못된 입력입니다. 다시 시도하세요.\n");
         }
+    }
+
+    return 0;
+}
+```
+# 3. 이차함수 해 구하기
+- x1, x2를 함수에 포인터로 전달하여 함수 안에서 수정이 가능하다.
+-판별식 결과에 따라 -1, 0, 1을 반환해서 상태를 구분한다.
+-루트 계산을 위한 sqrt() 사용 했다.
+```c
+#include <math.h>  
+#include <stdio.h>  
+
+// 이차방정식의 해를 구하는 함수  
+int quadraticEqn(int a, int b, int c, double* x1, double* x2) 
+{
+    double d = b * b - 4 * a * c; // 판별식 계산  
+
+    if (d < 0) {
+        return -1; // 실근 없음  
+    }
+    else if (d == 0) {
+        *x1 = -b / (2.0 * a);
+        return 0; // 중근  
+    }
+    else {
+        *x1 = (-b + sqrt(d)) / (2.0 * a);
+        *x2 = (-b - sqrt(d)) / (2.0 * a);
+        return 1; // 서로 다른 두 실근  
+    }
+}
+
+int main() {
+    int a , b , c;
+	scanf_s("%d %d %d", &a, &b, &c); // a, b, c 입력 받기
+    double x1 = 0, x2 = 0;
+
+    int result = quadraticEqn(a, b, c, &x1, &x2);
+
+    if (result == -1) {
+        printf("실근이 없습니다.\n");
+    }
+    else if (result == 0) {
+        printf("중근: x = %.2f\n", x1);
+    }
+    else {
+        printf("서로 다른 두 실근: x1 = %.2f, x2 = %.2f\n", x1, x2);
     }
 
     return 0;
