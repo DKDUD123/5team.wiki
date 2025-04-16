@@ -17,3 +17,67 @@ int main()
 }
 ```
 ## 문자열을 포인터로 처리
+```c
+* 
+#include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
+
+
+// 룰렛 결과 함수들
+void result_win() {
+    printf(" 당첨입니다!\n");
+    exit(0);
+}
+
+void result_lose() {
+    printf(" 꽝입니다.\n");
+    exit(0);
+}
+
+void result_bonus() {
+    printf(" 보너스 타임! 추가 기회 드립니다!\n");
+}
+
+void result_retry() {
+    printf(" 한번더!\n");
+}
+
+// 함수 포인터 타입 정의
+typedef void (*RouletteResult)();
+
+int main() {
+    // 랜덤 시드 설정
+    srand((unsigned int)time(NULL));
+
+    // 함수 포인터 배열
+    RouletteResult results[] = {
+        result_win, result_lose, result_bonus, result_retry
+    };
+
+    const int NUM_RESULTS = sizeof(results) / sizeof(results[0]);
+    char choice;
+
+    printf("룰렛 게임에 오신 걸 환영합니다!\n");
+
+    while (1) {
+        printf("\n룰렛을 돌리시겠습니까? (y/n): ");
+        scanf_s
+        (" %c", &choice);
+
+        if (choice == 'n' || choice == 'N') {
+            printf("게임을 종료합니다. 안녕히 가세요!\n");
+            break;
+        }
+        else if (choice == 'y' || choice == 'Y') {
+            int index = rand() % NUM_RESULTS;
+            results[index]();  // 랜덤한 함수 실행!
+        }
+        else {
+            printf("잘못된 입력입니다. 다시 시도하세요.\n");
+        }
+    }
+
+    return 0;
+}
+```
