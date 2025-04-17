@@ -1,5 +1,5 @@
 # pointer
-## 1.포인터를 이용한 값 변경
+## 1. 포인터를 이용한 값 변경
 ```c
 #include <stdio.h>
 void changeValue(int* p)
@@ -16,7 +16,7 @@ int main()
 	return 0;
 }
 ```
-## 룰렛 게임
+## 2. 룰렛 게임
 -사용자 정의 함수 4개(result_win, lose,bonus,retry)를 만든다. 당첨 또는 꽝이 나오면 룰렛 게임은 종료되고 보너스와 기회가 나오면 다시 돌릴수 있다. 
 또한 y가 "돌린다". n은 돌리지 "않는다" 를 의미한다.
 ```c
