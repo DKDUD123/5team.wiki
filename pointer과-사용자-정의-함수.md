@@ -157,4 +157,35 @@ int main() {
 
 	return 0;
 }
-	
+```	
+
+
+## 5. 기분을 물어보는 함수 
+```c
+
+#include <stdio.h>
+
+void sayHello() {
+	printf(“안녕 오늘 기분은 어때? 😄\n”);
+
+void saySad() {
+	printf(“왜 피곤할까요? ‘시험기간’ 이라서요ㅠㅠ 😂\n”);
+
+void sayCheer() {
+	printf(“힘내요! 🍀\n”);
+}
+
+int main() {
+	void (*actions[3] ) () = { sayHello, saySad, sayCheer };
+
+	int choice;
+	printf(“원하는 행동을 고르세요 (1: 인사, 2: 농담, 3: 응원): “);
+	scanf(“%d”, &choice);
+
+	if (choice >= 1 && choice <=3 {
+		actions [choice - 1]();
+}	else {
+		printf(“잘못된 선택이에요! 😅\n”);
+}
+	return 0;
+}
