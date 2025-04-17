@@ -129,3 +129,32 @@ int main() {
     return 0;
 }
 ```
+
+## 4. 덧셈, 뺄셈 함수
+```c
+#inciude <stdio.h>
+
+int add(int a, int b) {
+	return a + b;
+}
+
+int subtract(int a, int b) {
+	return a - b;
+}
+
+int operate(int x, int y, int (*func) (int, int)) {
+	return func(x, y);
+}
+
+int main() {
+	int num1 = 21, num 2 = 11;
+
+	int result1 = operate(num1, num2, add);
+	printf(“덧셈 결과: %d\n”, result1); 
+
+	int result2 = operate(num1, num2, subtract);
+	printf(“뺄셈 결과: %d\n”, result2); 
+
+	return 0;
+}
+	
