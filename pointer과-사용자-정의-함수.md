@@ -270,3 +270,20 @@ int main() {
 
     return 0;
 }
+```
+
+## 9. 시급 계산기
+#include <stdio.h>
+
+int calculate_pay(int hours, int hourly_wage) {
+    return hours * hourly_wage;
+}
+
+int main() {
+    int hours = 8;
+    int wage = 12000;
+    int total = calculate_pay(hours, wage);
+    printf("총 급여: %d원\n", total);
+    return 0;
+}
+```
