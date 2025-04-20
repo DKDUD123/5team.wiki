@@ -273,6 +273,7 @@ int main() {
 ```
 
 ## 9. 시급 계산기
+```
 #include <stdio.h>
 
 int calculate_pay(int hours, int hourly_wage) {
@@ -284,6 +285,30 @@ int main() {
     int wage = 12000;
     int total = calculate_pay(hours, wage);
     printf("총 급여: %d원\n", total);
+    return 0;
+}
+```
+
+## 10. 택시요금 계산
+```
+#include <stdio.h>
+
+int calculate_taxi_fare(float distance_km) {
+    int base_fare = 3800;
+    float extra_distance = distance_km - 2.0; // 2km까지는 기본요금
+    int extra_fare = 0;
+
+    if (extra_distance > 0) {
+        extra_fare = (int)(extra_distance * 1000) / 132 * 100; // 132m당 100원
+    }
+
+    return base_fare + extra_fare;
+}
+
+int main() {
+    float distance = 5.3;
+    int fare = calculate_taxi_fare(distance);
+    printf("택시 요금은 %d원입니다.\n", fare);
     return 0;
 }
 ```
