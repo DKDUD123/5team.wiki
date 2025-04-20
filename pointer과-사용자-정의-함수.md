@@ -250,3 +250,23 @@ int main() {
     checkDustLevel(dust); // 사용자 정의 함수 호출
 ```
 
+##8. 리스트에서 짝수만 출력
+```
+#include <stdio.h>
+
+void print_even_numbers(int numbers[], int size) {
+    for (int i = 0; i < size; i++) {
+        if (numbers[i] % 2 == 0) {
+            printf("%d\n", numbers[i]);
+        }
+    }
+}
+
+int main() {
+    int numbers[] = {1, 2, 3, 4, 5, 6};
+    int size = sizeof(numbers) / sizeof(numbers[0]);
+
+    print_even_numbers(numbers, size);
+
+    return 0;
+}
