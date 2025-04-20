@@ -250,7 +250,7 @@ int main() {
     checkDustLevel(dust); // 사용자 정의 함수 호출
 ```
 
-##8. 리스트에서 짝수만 출력
+## 8. 리스트에서 짝수만 출력
 ```
 #include <stdio.h>
 
